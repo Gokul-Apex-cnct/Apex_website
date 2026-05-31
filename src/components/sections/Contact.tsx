@@ -12,10 +12,34 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API request
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
+    
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/founder@cnct.buzz", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          company: form.company,
+          message: form.message,
+          _subject: `New Apex_CNCT Inquiry from ${form.name}`
+        })
+      });
+      
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        alert("Transmission failed. Please reach us at founder@cnct.buzz");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("An error occurred. Please email us directly at founder@cnct.buzz");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -41,27 +65,21 @@ export default function Contact() {
             {/* Typography-focused contact links */}
             <div className="space-y-6 font-mono text-sm border-t border-[var(--grey-800)] pt-8">
               <div className="flex items-baseline gap-4">
-                <span className="text-[var(--grey-600)] w-20">[email]</span>
-                <a href="mailto:hello@apexcnct.com" className="hover:text-[var(--accent)] transition-colors duration-300">
-                  hello@apexcnct.com
+                <span className="text-[var(--grey-600)] w-24">[email]</span>
+                <a href="mailto:founder@cnct.buzz" className="hover:text-[var(--accent)] transition-colors duration-300">
+                  founder@cnct.buzz
                 </a>
               </div>
               <div className="flex items-baseline gap-4">
-                <span className="text-[var(--grey-600)] w-20">[phone]</span>
-                <a href="tel:+91XXXXXXXXXX" className="hover:text-[var(--accent)] transition-colors duration-300">
-                  +91 XXXXX XXXXX
+                <span className="text-[var(--grey-600)] w-24">[instagram]</span>
+                <a href="https://www.instagram.com/cnct.buzz?igsh=MWcyZXYwczl2Y3ducA==" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors duration-300">
+                  instagram.com/cnct.buzz
                 </a>
               </div>
               <div className="flex items-baseline gap-4">
-                <span className="text-[var(--grey-600)] w-20">[whatsapp]</span>
-                <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors duration-300">
-                  chat on whatsapp
-                </a>
-              </div>
-              <div className="flex items-baseline gap-4">
-                <span className="text-[var(--grey-600)] w-20">[linkedin]</span>
-                <a href="https://linkedin.com/company/apexcnct" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors duration-300">
-                  linkedin.com/company/apexcnct
+                <span className="text-[var(--grey-600)] w-24">[linkedin]</span>
+                <a href="https://www.linkedin.com/in/apex-cnct" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors duration-300">
+                  linkedin.com/in/apex-cnct
                 </a>
               </div>
             </div>
@@ -158,7 +176,7 @@ export default function Contact() {
                     inquiry received successfully
                   </h3>
                   <p className="text-xs text-[var(--grey-400)] max-w-sm font-light leading-relaxed">
-                    our engineering squad has been notified. a team founder will connect with you via email or whatsapp within 24 hours.
+                    our engineering squad has been notified. a team founder will connect with you via email within 24 hours.
                   </p>
                 </motion.div>
               )}

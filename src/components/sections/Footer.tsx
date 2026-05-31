@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 const FOOTER_LINKS = [
@@ -13,35 +12,34 @@ const FOOTER_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "linkedin", href: "https://linkedin.com/company/apexcnct" },
-  { label: "whatsapp", href: "https://wa.me/91XXXXXXXXXX" },
-  { label: "email", href: "mailto:hello@apexcnct.com" },
+  { label: "email", href: "mailto:founder@cnct.buzz" },
+  { label: "instagram", href: "https://www.instagram.com/cnct.buzz?igsh=MWcyZXYwczl2Y3ducA==" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/apex-cnct" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="py-24 relative border-t border-[var(--grey-800)] bg-[var(--black)] text-[var(--white)] overflow-hidden font-mono text-xs">
-      <div className="container-custom relative z-10">
+    <footer className="py-24 relative border-t border-[var(--grey-800)] bg-[var(--black)] text-[var(--white)] overflow-hidden font-mono text-[11px] tracking-wide">
+      <div className="container relative z-10">
         
-        {/* Top Section */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-16 items-start">
           
-          {/* Logo / Tagline */}
+          {/* Brand Intro */}
           <div className="lg:col-span-2 space-y-6">
-            <h3 className="text-xl font-normal lowercase tracking-tight text-[var(--white)] font-heading">
+            <h3 className="text-lg font-normal lowercase tracking-tight text-[var(--white)] font-heading">
               apex_cnct.
             </h3>
             <p className="text-[var(--grey-400)] leading-relaxed max-w-sm font-light lowercase">
-              Designing, developing, deploying, and maintaining elite software and custom digital products for forward-thinking organizations globally.
+              Designing, developing, deploying, and maintaining custom enterprise systems and elite digital products for forward-thinking organizations globally.
             </p>
           </div>
 
-          {/* Links Column */}
+          {/* Navigation Links */}
           <div className="space-y-4">
-            <span className="text-[var(--grey-600)] block uppercase tracking-widest text-[10px] font-bold">
+            <span className="text-[var(--grey-600)] block uppercase tracking-widest text-[10px] font-semibold">
               // navigation
             </span>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
@@ -55,12 +53,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Socials / External links */}
+          {/* Socials & Platforms */}
           <div className="space-y-4">
-            <span className="text-[var(--grey-600)] block uppercase tracking-widest text-[10px] font-bold">
+            <span className="text-[var(--grey-600)] block uppercase tracking-widest text-[10px] font-semibold">
               // networks
             </span>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
@@ -70,11 +68,11 @@ export default function Footer() {
                     className="text-[var(--grey-400)] hover:text-[var(--white)] transition-colors duration-300 lowercase flex items-center gap-1.5"
                   >
                     {link.label}
-                    <ArrowRight size={10} className="-rotate-45" />
+                    <ArrowRight size={10} className="-rotate-45 text-[var(--grey-600)]" />
                   </a>
                 </li>
               ))}
-              <li className="pt-2 border-t border-[var(--grey-800)] mt-2">
+              <li className="pt-3 border-t border-[var(--grey-800)] mt-3">
                 <a
                   href="https://ghoststandalone.vercel.app/"
                   target="_blank"
@@ -90,12 +88,12 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Section */}
-        <div className="border-t border-[var(--grey-800)] pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[var(--grey-600)]">
-          <p className="lowercase font-light">
+        {/* Footer Meta Details */}
+        <div className="border-t border-[var(--grey-800)] mt-20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[var(--grey-600)] font-light text-[10px]">
+          <p className="lowercase">
             © 2026 apex_cnct. all rights reserved.
           </p>
-          <p className="lowercase font-light">
+          <p className="lowercase flex items-center gap-1">
             built with absolute engineering rigor.
           </p>
         </div>
