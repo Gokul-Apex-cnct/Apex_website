@@ -81,8 +81,8 @@ export default function GhostLaunch() {
             </p>
 
             <div className="ghost-cta-row">
-              <a href="https://ghoststandalone.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-ghost-primary">
-                Launch Ghost App →
+              <a href="https://ghost-website-tan.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-ghost-primary">
+                Get Ghost App 👻 →
               </a>
               <a href="#ghost-register" className="btn-ghost-outline">
                 Join Waitlist
